@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111014">
+<title>Jujutsu Archive</title>
+<style>
+:root{--bg:#0d0c10;--panel:#17151c;--panel2:#201d26;--line:#332d39;--text:#f2edf4;--muted:#a69dab;--red:#c44750;--red2:#792d38;--gold:#d5b879;--green:#78b89b;--blue:#82a9d8;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#3a1720 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button:hover{border-color:var(--red);background:#29232d}.primary{background:var(--red2);border-color:#a33b48}.danger{color:#ff9ca3}.muted{color:var(--muted)}.small{font-size:12px}.app{max-width:1250px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.sigil{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#9c3441,#32151f);display:grid;place-items:center;font-size:24px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.5px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:12px;margin-bottom:14px}.tab{white-space:nowrap}.tab.active{background:var(--red2);border-color:var(--red)}.page{display:none}.page.active{display:block}.grid{display:grid;gap:14px}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,1fr)}.card{background:linear-gradient(160deg,var(--panel),#141218);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:17px}.card h3{font-size:14px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--gold);text-transform:uppercase}.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.hero h2{font-size:26px;margin:4px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.resource{margin:12px 0}.resource-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}.bar{height:8px;background:#332d39;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#8e303d,#df6870);border-radius:99px}.fill.blue{background:linear-gradient(90deg,#43688e,#91b8e7)}.fill.green{background:linear-gradient(90deg,#386b57,#8bc8a7)}.resource-controls{display:flex;gap:6px;margin-top:6px}.resource-controls button{padding:4px 9px;font-size:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.field input,.field select,.field textarea{width:100%;background:#100e14;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.formgrid .wide{grid-column:1/-1}.actions{display:flex;gap:7px;flex-wrap:wrap}.list{display:grid;gap:9px}.item{border:1px solid var(--line);background:#131117;border-radius:12px;padding:12px}.item-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.item h3{margin:0 0 4px}.item p{margin:5px 0;color:var(--muted);font-size:13px;white-space:pre-wrap}.item .meta{font-size:11px;color:var(--gold)}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.item-actions button{font-size:12px;padding:6px 9px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.counter{font-size:30px;font-weight:700}.action-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slot{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.slot b{display:block;font-size:23px}.slot button{margin-top:7px;font-size:11px;padding:5px 8px}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#211d1c;color:#c9bdad;border-radius:0 9px 9px 0;font-size:12px;margin:12px 0}.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0 10px}.hidden{display:none!important}
+@media(max-width:800px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.three{grid-template-columns:1fr 1fr}.app{padding:13px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.brand h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="sigil">呪</div><div><h1>JUJUTSU ARCHIVE</h1><p>PERSONAL SORCERER DATABASE</p></div></div>
+ <div class="top-actions">
+  <button onclick="exportData()">Export backup</button><button onclick="document.getElementById('importFile').click()">Import</button><button class="primary" onclick="saveNow()">Save</button>
+  <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
+ </div>
+</header>
+<nav class="tabs" id="tabs">
+ <button class="tab active" data-page="overview">Overview</button><button class="tab" data-page="character">Character sheet</button><button class="tab" data-page="combat">Combat tracker</button><button class="tab" data-page="techniques">Techniques</button><button class="tab" data-page="inventory">Inventory</button><button class="tab" data-page="journal">Journal</button>
+</nav>
+
+<section class="page active" id="overview">
+ <div class="card">
+  <div class="hero"><div><div class="eyebrow">Sorcerer profile</div><h2 id="heroName">Unnamed Sorcerer</h2><div class="muted" id="heroSubtitle">Unassigned grade · No affiliation</div></div><span class="pill" id="heroLevel">Level —</span></div>
+  <div class="stats" id="quickStats"></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h2>Resources</h2><div id="resourceOverview"></div></div>
+  <div class="card"><h2>Combat actions</h2><div class="action-slots" id="actionOverview"></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="newTurn()">New turn / reset actions</button><button onclick="go('combat')">Open combat tracker</button></div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h2>Known techniques</h2><div id="techOverview" class="list"></div><button style="margin-top:10px" onclick="go('techniques')">Manage techniques</button></div>
+  <div class="card"><h2>Quick notes</h2><div class="field"><textarea id="quickNotes" placeholder="Tactical reminders, current objectives..." oninput="state.notes=this.value;persist()"></textarea></div></div>
+ </div>
+</section>
+
+<section class="page" id="character">
+ <div class="grid two">
+  <div class="card"><h2>Identity</h2><div class="formgrid">
+   <div class="field"><label>Character name</label><input data-path="character.name" placeholder="Name"></div>
+   <div class="field"><label>Player</label><input data-path="character.player" placeholder="Player name"></div>
+   <div class="field"><label>Class / archetype</label><input data-path="character.class" placeholder="Sorcerer, cursed user..."></div>
+   <div class="field"><label>Grade</label><input data-path="character.grade" placeholder="e.g. Grade 2"></div>
+   <div class="field"><label>Level</label><input data-path="character.level" type="number" min="1"></div>
+   <div class="field"><label>Affiliation / clan</label><input data-path="character.affiliation"></div>
+   <div class="field"><label>Background</label><input data-path="character.background"></div>
+   <div class="field"><label>Alignment / outlook</label><input data-path="character.alignment"></div>
+   <div class="field wide"><label>Appearance</label><textarea data-path="character.appearance"></textarea></div>
+   <div class="field wide"><label>Personality, ideals, bonds and flaws</label><textarea data-path="character.personality"></textarea></div>
+  </div></div>
+  <div class="card"><h2>Ability scores</h2><div class="formgrid" id="abilityFields"></div><h3 style="margin-top:10px">Combat statistics</h3><div class="formgrid">
+   <div class="field"><label>Armor class</label><input data-path="combat.ac" type="number"></div><div class="field"><label>Initiative bonus</label><input data-path="combat.initiative" type="number"></div>
+   <div class="field"><label>Speed</label><input data-path="combat.speed" placeholder="e.g. 30 ft"></div><div class="field"><label>Proficiency bonus</label><input data-path="combat.proficiency" type="number"></div>
+   <div class="field"><label>Hit dice</label><input data-path="combat.hitDice" placeholder="e.g. 5d8"></div><div class="field"><label>Saving throw DC</label><input data-path="combat.saveDC" type="number"></div>
+  </div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>Skills & proficiencies</h2><div class="field"><label>Skills, languages, tools, saving throw proficiencies</label><textarea data-path="character.proficiencies" placeholder="List proficiencies and bonuses..."></textarea></div><div class="field"><label>Features and traits</label><textarea data-path="character.features" placeholder="Class features, racial traits, feats..."></textarea></div></div>
+</section>
+
+<section class="page" id="combat">
+ <div class="grid two">
+  <div class="card"><div class="hero"><h2>Turn economy</h2><span class="pill" id="roundLabel">Round 1</span></div><div class="action-slots" id="actionSlots"></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="newTurn()">Start next turn</button><button onclick="resetActions()">Reset current turn</button></div>
+   <div class="notice">Action categories are editable trackers, not an assertion of the campaign's exact action economy. Rename or adjust them to match your DM's rules.</div>
+   <div class="field"><label>Action / turn notes</label><textarea data-path="combat.notes" placeholder="Track conditions, reactions used, concentration, positioning..."></textarea></div>
+  </div>
+  <div class="card"><h2>Damage & healing</h2><div class="field"><label>Amount</label><input id="damageAmount" type="number" min="0" value="1"></div><div class="actions"><button class="danger" onclick="applyHP(-1)">Take damage</button><button onclick="applyHP(1)">Restore HP</button><button onclick="applyTemp()">Set temporary HP</button></div><div class="field" style="margin-top:12px"><label>Temporary HP</label><input data-path="resources.tempHp" type="number" min="0"></div><div class="field"><label>Conditions</label><input data-path="combat.conditions" placeholder="e.g. poisoned, restrained, concentrating"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>Encounter notes</h2><div class="field"><label>Enemies, initiative order, objectives</label><textarea data-path="combat.encounter" rows="5"></textarea></div></div>
+</section>
+
+<section class="page" id="techniques">
+ <div class="grid two">
+  <div class="card"><h2>Add technique / ability</h2><form id="techForm">
+   <div class="field"><label>Name</label><input name="name" required></div>
+   <div class="formgrid"><div class="field"><label>Type</label><select name="type"><option>Innate Technique</option><option>Extension Technique</option><option>Maximum Technique</option><option>Domain Expansion</option><option>Reverse Cursed Technique</option><option>Binding Vow</option><option>Other</option></select></div><div class="field"><label>Cost (CE)</label><input name="cost" type="number" min="0" value="0"></div>
+   <div class="field"><label>Uses / cooldown</label><input name="uses" placeholder="e.g. 2 per long rest"></div><div class="field"><label>Range / target</label><input name="range" placeholder="e.g. 30 ft, one target"></div></div>
+   <div class="field"><label>Activation / requirements</label><input name="activation" placeholder="Action, bonus action, reaction..."></div>
+   <div class="field"><label>Description & effect</label><textarea name="description" required></textarea></div>
+   <button class="primary" type="submit">Add to technique list</button>
+  </form></div>
+  <div class="card"><h2>Technique library</h2><div id="techList" class="list"></div></div>
+ </div>
+</section>
+
+<section class="page" id="inventory">
+ <div class="grid two">
+  <div class="card"><h2>Add item</h2><form id="itemForm">
+   <div class="field"><label>Item name</label><input name="name" required></div><div class="formgrid"><div class="field"><label>Category</label><select name="type"><option>Cursed tool</option><option>Weapon</option><option>Armor</option><option>Consumable</option><option>Equipment</option><option>Other</option></select></div><div class="field"><label>Quantity</label><input name="quantity" type="number" min="1" value="1"></div></div>
+   <div class="field"><label>Properties / notes</label><textarea name="description"></textarea></div><button class="primary" type="submit">Add item</button>
+  </form></div>
+  <div class="card"><h2>Inventory</h2><div id="itemList" class="list"></div></div>
+ </div>
+</section>
+
+<section class="page" id="journal">
+ <div class="grid two">
+  <div class="card"><h2>Campaign log</h2><form id="logForm"><div class="field"><label>Entry title</label><input name="title" required></div><div class="field"><label>Session / date</label><input name="date" placeholder="Session 01"></div><div class="field"><label>Notes</label><textarea name="body" required></textarea></div><button class="primary">Add journal entry</button></form></div>
+  <div class="card"><h2>History</h2><div id="logList" class="list"></div></div>
+ </div>
+</section>
+<div class="footer">JUJUTSU ARCHIVE · Saves locally in this browser · Export backups regularly</div>
+</div>
+<script>
+const defaults={
+ character:{name:"",player:"",class:"",grade:"Unassigned",level:1,affiliation:"",background:"",alignment:"",appearance:"",personality:"",proficiencies:"",features:""},
+ abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},
+ combat:{ac:10,initiative:0,speed:"30 ft",proficiency:2,hitDice:"",saveDC:10,conditions:"",notes:"",encounter:""},
+ resources:{hp:10,maxHp:10,ce:0,maxCe:0,blood:0,maxBlood:0,tempHp:0},
+ actions:{action:{label:"Action",used:0,max:1},bonus:{label:"Bonus action",used:0,max:1},reaction:{label:"Reaction",used:0,max:1},movement:{label:"Movement",used:0,max:1}},
+ round:1,techniques:[],items:[],logs:[],notes:""
+};
+let state=load();
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function merge(base,src){if(!src||typeof src!=="object")return base;for(const k of Object.keys(src)){if(src[k]&&typeof src[k]==="object"&&!Array.isArray(src[k])&&base[k]&&typeof base[k]==="object")merge(base[k],src[k]);else base[k]=src[k]}return base}
+function load(){try{return merge(clone(defaults),JSON.parse(localStorage.getItem("jujutsuArchive")||"{}"))}catch(e){return clone(defaults)}}
+function persist(){localStorage.setItem("jujutsuArchive",JSON.stringify(state));renderOverview()}
+function saveNow(){persist();alert("Saved in this browser. Export a backup to keep a separate copy.")}
+function pathGet(path){return path.split(".").reduce((o,k)=>o?.[k],state)}
+function pathSet(path,value){let a=path.split("."),o=state;while(a.length>1)o=o[a.shift()];o[a[0]]=value;persist()}
+document.querySelectorAll("[data-path]").forEach(el=>{let p=el.dataset.path;el.value=pathGet(p)??"";el.addEventListener("input",()=>pathSet(p,el.type==="number"?(el.value===""?0:Number(el.value)):el.value))});
+function renderAbilityFields(){let root=document.getElementById("abilityFields");root.innerHTML=Object.keys(state.abilities).map(k=>`<div class="field"><label>${k}</label><input type="number" min="1" max="30" value="${state.abilities[k]}" onchange="state.abilities['${k}']=Number(this.value);persist()"></div>`).join("")}
+function resourceBlock(key,label,color){let cur=Number(state.resources[key]||0),max=Number(state.resources["max"+key[0].toUpperCase()+key.slice(1)]||0),pct=max?Math.max(0,Math.min(100,cur/max*100)):0;return `<div class="resource"><div class="resource-head"><b>${label}</b><span>${cur} / ${max}</span></div><div class="bar"><div class="fill ${color}" style="width:${pct}%"></div></div><div class="resource-controls"><button onclick="changeResource('${key}',-1)">−1</button><button onclick="changeResource('${key}',1)">+1</button><button onclick="editResource('${key}')">Edit</button></div></div>`}
+function changeResource(k,n){state.resources[k]=Math.max(0,Number(state.resources[k]||0)+n);if(k==="hp")state.resources.hp=Math.min(state.resources.hp,state.resources.maxHp);if(k==="ce")state.resources.ce=Math.min(state.resources.ce,state.resources.maxCe);if(k==="blood")state.resources.blood=Math.min(state.resources.blood,state.resources.maxBlood);persist();renderOverview()}
+function editResource(k){let maxKey="max"+k[0].toUpperCase()+k.slice(1),cur=prompt("Current "+k,state.resources[k]);if(cur===null)return;let max=prompt("Maximum "+k,state.resources[maxKey]);if(max===null)return;state.resources[k]=Math.max(0,Number(cur)||0);state.resources[maxKey]=Math.max(0,Number(max)||0);state.resources[k]=Math.min(state.resources[k],state.resources[maxKey]);persist();renderOverview()}
+function actionHTML(){return Object.entries(state.actions).map(([k,a])=>`<div class="slot"><span class="muted small">${a.label}</span><b>${Math.max(0,a.max-a.used)}<span class="muted" style="font-size:13px"> / ${a.max}</span></b><button onclick="useAction('${k}')">Use</button> <button onclick="editAction('${k}')">Edit</button></div>`).join("")}
+function useAction(k){let a=state.actions[k];if(a.used<a.max)a.used++;persist();renderActions()}
+function editAction(k){let a=state.actions[k],label=prompt("Action label",a.label);if(label===null)return;let max=prompt("Available uses per turn",a.max);if(max===null)return;a.label=label;a.max=Math.max(0,Number(max)||0);a.used=Math.min(a.used,a.max);persist();renderActions()}
+function resetActions(){Object.values(state.actions).forEach(a=>a.used=0);persist();renderActions()}
+function newTurn(){state.round++;resetActions();document.getElementById("roundLabel").textContent="Round "+state.round;renderOverview()}
+function renderActions(){document.getElementById("actionSlots").innerHTML=actionHTML();document.getElementById("actionOverview").innerHTML=Object.values(state.actions).slice(0,3).map(a=>`<div class="slot"><span class="muted small">${a.label}</span><b>${a.max-a.used}/${a.max}</b></div>`).join("");document.getElementById("roundLabel").textContent="Round "+state.round}
+function applyHP(sign){let n=Math.max(0,Number(document.getElementById("damageAmount").value)||0);state.resources.hp=Math.max(0,Math.min(state.resources.maxHp,state.resources.hp+sign*n));persist();renderOverview()}
+function applyTemp(){let n=prompt("Temporary HP",state.resources.tempHp);if(n!==null){state.resources.tempHp=Math.max(0,Number(n)||0);persist()}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderTech(){let box=document.getElementById("techList"),ov=document.getElementById("techOverview");let html=state.techniques.map((t,i)=>`<div class="item"><div class="item-head"><div><h3>${esc(t.name)}</h3><div class="meta">${esc(t.type)} · ${esc(t.cost)} CE · ${esc(t.activation||"Activation unspecified")}</div></div><span class="pill">${esc(t.uses||"—")}</span></div><p>${esc(t.description)}</p><p class="small">Range: ${esc(t.range||"Unspecified")}</p><div class="item-actions"><button onclick="activateTech(${i})">Activate / spend CE</button><button class="danger" onclick="removeEntry('techniques',${i})">Delete</button></div></div>`).join("")||'<div class="empty">No techniques added yet.</div>';box.innerHTML=html;ov.innerHTML=state.techniques.slice(0,3).map(t=>`<div class="item"><b>${esc(t.name)}</b><div class="meta">${esc(t.type)} · ${esc(t.cost)} CE</div></div>`).join("")||'<div class="empty">Your techniques will appear here.</div>'}
+function activateTech(i){let t=state.techniques[i],cost=Math.max(0,Number(t.cost)||0);if(state.resources.ce<cost){alert("Not enough cursed energy.");return}state.resources.ce-=cost;persist();renderOverview();alert(`${t.name} activated. ${cost} CE spent.`)}
+function renderItems(){document.getElementById("itemList").innerHTML=state.items.map((t,i)=>`<div class="item"><div class="item-head"><div><h3>${esc(t.name)}</h3><div class="meta">${esc(t.type)} · Quantity: ${esc(t.quantity)}</div></div></div><p>${esc(t.description)}</p><div class="item-actions"><button onclick="changeItem(${i},-1)">−1</button><button onclick="changeItem(${i},1)">+1</button><button class="danger" onclick="removeEntry('items',${i})">Delete</button></div></div>`).join("")||'<div class="empty">Inventory is empty.</div>'}
+function changeItem(i,n){state.items[i].quantity=Math.max(0,Number(state.items[i].quantity)+n);if(!state.items[i].quantity)state.items.splice(i,1);persist();renderItems()}
+function renderLogs(){document.getElementById("logList").innerHTML=state.logs.map((l,i)=>`<div class="item"><h3>${esc(l.title)}</h3><div class="meta">${esc(l.date||"Undated")}</div><p>${esc(l.body)}</p><div class="item-actions"><button class="danger" onclick="removeEntry('logs',${i})">Delete</button></div></div>`).join("")||'<div class="empty">No journal entries yet.</div>'}
+function removeEntry(k,i){if(confirm("Delete this entry?")){state[k].splice(i,1);persist();renderAll()}}
+document.getElementById("techForm").addEventListener("submit",e=>{e.preventDefault();let t=Object.fromEntries(new FormData(e.target));state.techniques.push(t);e.target.reset();persist();renderAll()});
+document.getElementById("itemForm").addEventListener("submit",e=>{e.preventDefault();let t=Object.fromEntries(new FormData(e.target));state.items.push(t);e.target.reset();persist();renderItems()});
+document.getElementById("logForm").addEventListener("submit",e=>{e.preventDefault();state.logs.unshift(Object.fromEntries(new FormData(e.target)));e.target.reset();persist();renderLogs()});
+function renderOverview(){let c=state.character,r=state.resources;document.getElementById("heroName").textContent=c.name||"Unnamed Sorcerer";document.getElementById("heroSubtitle").textContent=[c.grade||"Unassigned grade",c.affiliation||"No affiliation"].join(" · ");document.getElementById("heroLevel").textContent="Level "+(c.level||"—");document.getElementById("quickStats").innerHTML=[["HP",r.hp],["CE",r.ce],["BLOOD",r.blood],["AC",state.combat.ac],["PROF",state.combat.proficiency],["DC",state.combat.saveDC]].map(x=>`<div class="stat"><b>${esc(x[1])}</b><span>${x[0]}</span></div>`).join("");document.getElementById("resourceOverview").innerHTML=resourceBlock("hp","Hit points","green")+resourceBlock("ce","Cursed energy","blue")+resourceBlock("blood","Blood points","");document.getElementById("quickNotes").value=state.notes||"";renderTech();renderActions()}
+function renderAll(){renderAbilityFields();renderOverview();renderItems();renderLogs()}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===page));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page)});
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(state.character.name||"jujutsu-character").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".json";a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{state=merge(clone(defaults),JSON.parse(reader.result));persist();document.querySelectorAll("[data-path]").forEach(el=>el.value=pathGet(el.dataset.path)??"");renderAll();alert("Character imported.")}catch(err){alert("Could not read that backup file.")}};reader.readAsText(f);e.target.value=""}
+renderAll();
+</script>
+</body></html>
