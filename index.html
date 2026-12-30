@@ -351,5 +351,54 @@ const b=!mod&&!e.altKey&&tabs.querySelectorAll("[data-page]")[Number(key)-1];if(
 bar();
 })();
 </script>
+<script>
+// Organization: favorites and combat list grouped by action
+(()=>{
+document.head.insertAdjacentHTML("beforeend",`<style>.fav{padding:0 7px;margin-right:6px;color:var(--gold)}#quickUse h3{margin:14px 0 6px}.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.qrow .qname{flex:1 1 180px}</style>`);
+document.getElementById("combat").insertAdjacentHTML("afterbegin",`<div class="card" style="margin-bottom:14px"><h2>Quick use</h2><label class="small"><input type="checkbox" id="favOnly"> Favorites only</label><div id="quickUse"></div></div>`);
+const only=document.getElementById("favOnly");
+const star=(key,i)=>`<button class="fav" aria-label="Favorite" aria-pressed="${!!state[key][i].fav}" onclick="event.preventDefault();toggleFav('${key}',${i})">${state[key][i].fav?"★":"☆"}</button>`;
+window.toggleFav=(key,i)=>{state[key][i].fav=!state[key][i].fav;persist();renderAll()};
+const baseCard=card;card=(key,t,i,body)=>{let h=baseCard(key,t,i,body).replace("<summary>",()=>"<summary>"+star(key,i));return t.fav?h.replace('style="','style="order:-1;'):h};
+function quick(){const all=["techniques","features"].flatMap(key=>state[key].map((t,i)=>({key,t,i}))).filter(x=>!only.checked||x.t.fav).sort((a,b)=>!!b.t.fav-!!a.t.fav||String(a.t.name).localeCompare(b.t.name));
+const groups=["Action","Bonus action","Reaction","Passive","Other"],of=t=>groups.includes(t.activation)?t.activation:"Other";
+document.getElementById("quickUse").innerHTML=groups.map(g=>{const rows=all.filter(x=>of(x.t)===g);return rows.length?`<h3>${g}</h3>`+rows.map(({key,t,i})=>{const v=key==="techniques"?techniqueValues(t):{ce:Number(t.cost)||0,bp:Number(t.blood)||0},cd=Number(t.cooldownRemaining)||0;return `<div class="qrow"><span class="qname">${star(key,i)}<b>${esc(t.name)}</b> <span class="small muted">${v.ce} CE · ${v.bp} BP${cd?` · cooldown ${cd}`:""}${t.active?" · active":""}</span></span>${useControls(key,i)}</div>`}).join(""):""}).join("")||'<div class="empty">Nothing to show. Add techniques or features, or untick Favorites only.</div>'}
+only.onchange=quick;
+const base=renderOverview;renderOverview=()=>{base();quick()};
+renderAll();
+})();
+</script>
+<script>
+// Fewer tabs, plus group, type filter and sort
+(()=>{
+const $=id=>document.getElementById(id),tab=p=>document.querySelector(`#tabs [data-page="${p}"]`);
+const merge=(from,to)=>{const a=$(from),wrap=document.createElement("div");wrap.style.marginTop="14px";wrap.append(...a.childNodes);$(to).append(wrap);a.remove();tab(from).remove();return wrap};
+const wasActive=id=>$(id).classList.contains("active");
+const toCharacter=wasActive("status"),toInventory=wasActive("journal");
+merge("status","character");merge("journal","inventory");
+tab("character").textContent="Character & status";tab("inventory").textContent="Inventory & journal";
+const baseGo=go;go=p=>baseGo(p==="status"?"character":p==="journal"?"inventory":p);
+if(toCharacter)go("character");if(toInventory)go("inventory");
+
+function organize(key,listId){const list=$(listId);let saved={};try{saved=JSON.parse(localStorage.getItem("org-"+key))||{}}catch(e){}
+const bar=document.createElement("div");bar.className="actions";bar.style.margin="0 0 10px";
+const select=(label,opts)=>`<label class="small">${label} <select style="background:#100e14;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px">${opts.map(o=>`<option>${o}</option>`).join("")}</select></label>`;
+bar.innerHTML=select("Type",["All types",...Object.keys(typeColors)])+select("Sort",["Added order","Name","CE cost","BP cost"])+`<label class="small"><input type="checkbox"> Group by type</label>`;
+list.before(bar);
+const [type,sort]=bar.querySelectorAll("select"),group=bar.querySelector("input");
+type.value=saved.type||"All types";sort.value=saved.sort||"Added order";group.checked=!!saved.group;
+const watch=new MutationObserver(()=>arrange());
+function arrange(){watch.disconnect();list.querySelectorAll(":scope>.orgx").forEach(n=>n.remove());
+const rows=[...list.querySelectorAll(":scope>details")].map(n=>{const i=Number(n.getAttribute("ontoggle").match(/\[(\d+)\]/)[1]);return{n,i,t:state[key][i]}});
+const kind=r=>r.t.type||"Feature",val=(r,k)=>key==="techniques"?techniqueValues(r.t)[k]:Number(r.t[k==="ce"?"cost":"blood"])||0,order=Object.keys(typeColors);
+rows.sort((a,b)=>(group.checked?order.indexOf(kind(a))-order.indexOf(kind(b)):0)||!!b.t.fav-!!a.t.fav||(sort.value==="Name"?String(a.t.name).localeCompare(b.t.name):sort.value==="CE cost"?val(a,"ce")-val(b,"ce"):sort.value==="BP cost"?val(a,"bp")-val(b,"bp"):0)||a.i-b.i);
+let last,shown=0;for(const r of rows){const ok=type.value==="All types"||kind(r)===type.value;r.n.hidden=!ok;r.n.style.order="";if(ok){shown++;if(group.checked&&kind(r)!==last){last=kind(r);const h=document.createElement("h3");h.className="orgx";h.textContent=last;list.append(h)}}list.append(r.n)}
+if(rows.length&&!shown)list.insertAdjacentHTML("beforeend",'<div class="empty orgx">Nothing matches this type.</div>');
+watch.observe(list,{childList:true})}
+bar.onchange=()=>{try{localStorage.setItem("org-"+key,JSON.stringify({type:type.value,sort:sort.value,group:group.checked}))}catch(e){}arrange()};
+arrange()}
+organize("techniques","techList");organize("features","featureList");
+})();
+</script>
 </body>
 </html>
